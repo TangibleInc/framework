@@ -154,7 +154,7 @@ function attempt_consent_sync($plugin) {
   // tangible-one), and goes alone when it changed since it was last
   // delivered through this key or connection.
   $relationship = site_relationship_to_report(
-    get_steward(), get_consent_answer('telemetry_extended'), $anonymous
+    ASK_STEWARD ? get_steward() : null, get_consent_answer('telemetry_extended'), $anonymous
   );
   $report = $relationship !== null
     ? pending_relationship_report($relationship, $key !== '' ? $key : $site_token) : null;
@@ -313,6 +313,22 @@ function consent_sync_body($plugin, $key, $answers, $ops, $relationship = null) 
  * keeps the site personal, the same rule the hub already applied.
  */
 const STEWARD_OPTION = 'tangible_site_steward';
+
+/**
+ * Whether the steward question is asked at all: Welcome's "I am installing
+ * this for a client" checkbox and the Hub's "Built for a client" switch.
+ *
+ * Off for now (Julia, 2026-12-07). Nothing acts on the answer yet: agency
+ * mode, its reason to exist, is deferred (hub/index.php,
+ * is_client_managed_site). A question that changes nothing for the person
+ * answering doesn't belong in setup, so it goes until it does.
+ *
+ * While off, nothing is asked, recorded or reported to tangible.one, and the
+ * usage-data description drops the clause that disclosed the answer
+ * (site-telemetry.php). An answer a site gave before stays in the option,
+ * untouched. Turning this back on restores all of it.
+ */
+const ASK_STEWARD = false;
 
 function get_steward() {
   $value = get_option(STEWARD_OPTION, null);
