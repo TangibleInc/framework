@@ -129,8 +129,9 @@ add_filter('tangible_onboarding_steps', function ($steps, $facts, $plugin_name =
     'handle' => function ($plugin) {
       if (!$plugin) return false;
       // The checkbox rides along with every button on this screen, so a
-      // tick given before Connect is not lost on the round trip.
-      set_steward(!empty($_POST['steward_client']) ? 'client' : 'team');
+      // tick given before Connect is not lost on the round trip. Only while
+      // it is shown: an absent checkbox would read as "team" for everyone.
+      if (ASK_STEWARD) set_steward(!empty($_POST['steward_client']) ? 'client' : 'team');
 
       $answer = $_POST['answer'] ?? '';
       if ($answer !== '') {
@@ -155,14 +156,18 @@ function render_welcome($plugin) {
   <?php endif; ?>
   <div class="tgbl-welcome">
     <?php render_welcome_media($plugin, $config); ?>
+    <?php if ($paid || $connect || ASK_STEWARD) : ?>
     <section class="tgbl-card tgbl-welcome__form">
       <?php
       if ($paid) render_licence_field($plugin);
       elseif ($connect) \tangible\connect\render_welcome_section($plugin);
-      if ($paid || $connect) echo '<hr class="tgbl-divider" />';
-      render_steward_checkbox();
+      if (ASK_STEWARD) {
+        if ($paid || $connect) echo '<hr class="tgbl-divider" />';
+        render_steward_checkbox();
+      }
       ?>
     </section>
+    <?php endif; ?>
   </div>
   <?php
 }

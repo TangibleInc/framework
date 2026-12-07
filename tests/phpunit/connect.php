@@ -387,8 +387,8 @@ class Connect_Step_TestCase extends \WP_UnitTestCase {
     $_POST = [];
     $this->assertStringStartsWith(connect\app_base() . '/connect/authorize?', onboarding\pending_redirect());
     $this->assertSame('welcome', $this->ids()[0]);
-    // The checkbox ticked before leaving is not lost on the round trip.
-    $this->assertSame('client', onboarding\get_steward());
+    // No steward answer is recorded while the question is off (ASK_STEWARD).
+    $this->assertNull(onboarding\get_steward());
     // tangible.one is an allowed redirect host only inside the step submission.
     $this->assertSame('nope', wp_validate_redirect(onboarding\pending_redirect(), 'nope'));
     delete_option(onboarding\STEWARD_OPTION);

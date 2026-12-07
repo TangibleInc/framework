@@ -155,7 +155,8 @@ class Core_Steps_TestCase extends \WP_UnitTestCase {
     ob_start(); onboarding\render_welcome($this->plugin); $html = ob_get_clean();
     $this->assertStringContainsString('name="license_key"', $html);
     $this->assertStringContainsString('Your license key', $html);
-    $this->assertStringContainsString('I am installing this for a client', $html);
+    // The steward question is off until something acts on it (ASK_STEWARD).
+    $this->assertStringNotContainsString('I am installing this for a client', $html);
   }
 
   function test_an_unregistered_name_gets_no_core_steps() {
@@ -452,27 +453,17 @@ class Consent_Sync_TestCase extends \WP_UnitTestCase {
     $this->assertNull(onboarding\site_relationship_to_report('client', 'granted', true), 'anonymous: no account');
   }
 
-  function test_the_site_relationship_rides_along_then_goes_alone_when_it_changes() {
+  function test_a_stored_answer_is_not_reported_while_the_question_is_off() {
+    // An answer given before the question was taken out stays on the site,
+    // but tangible.one isn't told about it (ASK_STEWARD).
+    $this->assertFalse(onboarding\ASK_STEWARD);
     update_option(onboarding\STEWARD_OPTION, 'client');
-    $this->fake_server([ 'success' => true, 'synced' => 0, 'skipped' => 1 ]);
+    $this->fake_server([ 'success' => true ]);
     onboarding\attempt_consent_sync($this->plugin);
-    $this->assertCount(1, $this->requests);
-    $this->assertSame('client', $this->requests[0]['body']['site_relationship']);
-
-    // Delivered, and every answer synced: nothing to send.
-    onboarding\attempt_consent_sync($this->plugin);
-    $this->assertCount(1, $this->requests);
-
-    // A changed answer goes on its own, with no answers at all.
-    update_option(onboarding\STEWARD_OPTION, 'team');
-    onboarding\attempt_consent_sync($this->plugin);
-    $this->assertCount(2, $this->requests);
-    $body = $this->requests[1]['body'];
-    $this->assertSame('own', $body['site_relationship']);
-    $this->assertArrayNotHasKey('answers', $body);
-    $this->assertNotSame($this->requests[0]['body']['source_operation_id'], $body['source_operation_id']);
-    onboarding\attempt_consent_sync($this->plugin);
-    $this->assertCount(2, $this->requests);
+    foreach ($this->requests as $request) {
+      $this->assertArrayNotHasKey('site_relationship', $request['body']);
+    }
+    $this->assertSame('client', onboarding\get_steward(), 'kept, untouched');
   }
 
   function test_no_site_relationship_once_the_site_refuses_usage_data() {
@@ -521,24 +512,24 @@ class Steward_TestCase extends \WP_UnitTestCase {
     return $plan;
   }
 
-  function test_the_welcome_checkbox_is_the_site_answer() {
-    // Ticked → client; the answer is the site's, so another plugin's Welcome
-    // opens with it ticked. Unticked is a complete answer too: me/my team.
+  function test_welcome_neither_asks_nor_records_the_steward_answer() {
+    // Off until something acts on it (ASK_STEWARD): no checkbox, and a
+    // submitted Welcome records nothing, so an earlier answer stays as it was.
     $this->assertSame('welcome', $this->plan('acct_A')['current']);
+    $plugin = \tangible\framework\get_plugin('stewtest');
+    ob_start(); onboarding\render_welcome($plugin); $html = ob_get_clean();
+    $this->assertStringNotContainsString('steward_client', $html);
+
     $_POST = [ 'steward_client' => '1' ];
     $this->assertSame('welcome', onboarding\handle_step_submission('stewtest', [ 'step' => 'welcome', 'do' => 'continue' ]));
     $_POST = [];
-    $this->assertSame('client', onboarding\get_steward());
+    $this->assertNull(onboarding\get_steward(), 'nothing recorded');
 
-    $other = \tangible\framework\register_plugin([ 'name' => 'stewtest2', 'title' => 'Stew Test 2' ]);
-    onboarding\register_wizard($other);
-    ob_start(); onboarding\render_welcome($other); $html = ob_get_clean();
-    $this->assertMatchesRegularExpression('/name="steward_client" value="1"\s+checked/', $html);
-
-    $this->assertSame('welcome', onboarding\handle_step_submission('stewtest2', [ 'step' => 'welcome', 'do' => 'continue' ]));
-    $this->assertSame('team', onboarding\get_steward());
+    update_option(onboarding\STEWARD_OPTION, 'client');
     delete_option('tangible_onboarding_state__stewtest');
-    delete_option('tangible_onboarding_state__stewtest2');
+    $this->assertSame('welcome', onboarding\handle_step_submission('stewtest', [ 'step' => 'welcome', 'do' => 'continue' ]));
+    $this->assertSame('client', onboarding\get_steward(), 'an earlier answer is kept');
+    delete_option('tangible_onboarding_state__stewtest');
   }
 
   function test_older_shapes_still_read() {
@@ -740,15 +731,11 @@ class Shell_Rules_TestCase extends \WP_UnitTestCase {
     $this->assertSame($first, get_option(onboarding\ONBOARDED_OPTION)['ruletest']);
   }
 
-  function test_back_from_done_reopens_welcome_with_its_answers_kept() {
-    $_POST = [ 'steward_client' => '1' ];
+  function test_back_from_done_reopens_welcome() {
     $this->assertSame('welcome', onboarding\handle_step_submission('ruletest', [ 'step' => 'welcome', 'do' => 'continue' ]));
-    $_POST = [];
     $this->assertSame('done', $this->plan()['current']);
 
     $this->assertSame('welcome', onboarding\handle_step_submission('ruletest', [ 'step' => 'done', 'do' => 'back' ]));
     $this->assertSame('welcome', $this->plan()['current']);
-    // The checkbox is the site option; Welcome opens with it still ticked.
-    $this->assertSame('client', onboarding\get_steward());
   }
 }
