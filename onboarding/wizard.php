@@ -296,6 +296,36 @@ function wizard_args($plugin_name, $args = null) {
 }
 
 /**
+ * Whether this plugin's wizard may lead anywhere that contacts tangible.one:
+ * Connect, the usage-data and release-notes asks, consent delivery. False
+ * only when register_wizard() was told `'remote' => false`.
+ *
+ * The consent outbox and the steward answer are site-wide, so without this a
+ * remote=false plugin's setup page would still deliver ANOTHER plugin's
+ * unsynced answers, in its own name (attempt_consent_sync, deliver_site_answers).
+ */
+function wizard_is_remote($plugin_name) {
+  return (wizard_args((string) $plugin_name)['remote'] ?? true) !== false;
+}
+
+/**
+ * Where leaving setup goes: the plugin's `exit_url`, else the Tangible Hub
+ * when the site has one, else the dashboard. A remote=false plugin alone on a
+ * site enables no Hub, so its old hard-coded Hub link led nowhere.
+ */
+function exit_url($plugin) {
+  $url = $plugin ? (wizard_args($plugin->name ?? '')['exit_url'] ?? '') : '';
+  if (is_string($url) && $url !== '') return $url;
+  return function_exists('tangible\\hub\\is_enabled') && \tangible\hub\is_enabled()
+    ? \tangible\hub\url() : admin_url();
+}
+
+/** The Hub is where exit_url() leads: name it on the way out, else just leave. */
+function exits_to_hub($plugin) {
+  return function_exists('tangible\\hub\\url') && exit_url($plugin) === \tangible\hub\url();
+}
+
+/**
  * Wire the shell for one plugin. Call at plugins_loaded, after
  * framework\register_plugin().
  *
@@ -308,6 +338,15 @@ function wizard_args($plugin_name, $args = null) {
  *             the Done screen's release-notes question, in place of
  *             "Get release notes from the makers of {short_title}". Pass it
  *             translated. It is also the consent record's wording.
+ *   remote    false for a plugin that promises never to contact tangible.one
+ *             (a wordpress.org plugin with a "no outbound HTTP" guarantee).
+ *             Its Welcome has no Connect card, it never asks about usage
+ *             data or release notes, no consent delivery goes through it,
+ *             and it does not by itself give the site a Tangible Hub.
+ *             Default true. See wizard_is_remote().
+ *   exit_url  where "Exit setup", "Nothing left to ask" and the default Done
+ *             button lead. Default: the Tangible Hub when the site has one,
+ *             else the dashboard. See exit_url().
  */
 function register_wizard($plugin, $args = []) {
   $name = $plugin->name;
@@ -1429,7 +1468,7 @@ function render_wizard($plugin) {
     <header class="tgbl-wizard__topbar">
       <?php render_lockup($plugin); ?>
       <a class="tui-button is-style-ghost is-theme-primary tgbl-wizard__exit"
-         href="<?php echo esc_url(\tangible\hub\url()); ?>"><?php esc_html_e('Exit setup', 'tangible-framework'); ?></a>
+         href="<?php echo esc_url(exit_url($plugin)); ?>"><?php esc_html_e('Exit setup', 'tangible-framework'); ?></a>
     </header>
     <div class="tgbl-wizard__stepbar">
       <?php render_stepper($plan['rail'], $plan['current']); ?>
@@ -1444,7 +1483,8 @@ function render_wizard($plugin) {
               <h2><?php esc_html_e('Nothing left to ask.', 'tangible-framework'); ?></h2>
               <p class="step-intro"><?php esc_html_e('Everything is either configured or already on file.', 'tangible-framework'); ?></p>
               <p class="tgbl-all-done__next"><a class="tui-button is-style-outline"
-                 href="<?php echo esc_url(\tangible\hub\url()); ?>"><?php esc_html_e('Go to Tangible Hub', 'tangible-framework'); ?></a></p>
+                 href="<?php echo esc_url(exit_url($plugin)); ?>"><?php
+                 echo esc_html(exits_to_hub($plugin) ? __('Go to Tangible Hub', 'tangible-framework') : __('Exit setup', 'tangible-framework')); ?></a></p>
             </div>
           </div>
         </main>

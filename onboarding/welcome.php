@@ -134,7 +134,8 @@ add_filter('tangible_onboarding_steps', function ($steps, $facts, $plugin_name =
 
       $answer = $_POST['answer'] ?? '';
       if ($answer !== '') {
-        return is_free_distribution($plugin) && function_exists('tangible\\connect\\handle_welcome_answer')
+        return is_free_distribution($plugin) && wizard_is_remote($plugin->name)
+          && function_exists('tangible\\connect\\handle_welcome_answer')
           ? \tangible\connect\handle_welcome_answer($plugin, $answer)
           : false;
       }
@@ -147,7 +148,9 @@ add_filter('tangible_onboarding_steps', function ($steps, $facts, $plugin_name =
 function render_welcome($plugin) {
   $config = welcome_config($plugin);
   $paid = licence_applies($plugin);
-  $connect = !$paid && is_free_distribution($plugin) && function_exists('tangible\\connect\\render_welcome_section');
+  // No Connect card for a plugin that promised not to contact tangible.one.
+  $connect = !$paid && is_free_distribution($plugin) && wizard_is_remote($plugin->name)
+    && function_exists('tangible\\connect\\render_welcome_section');
   ?>
   <h2><?php echo esc_html($config['heading']); ?></h2>
   <?php if ($config['intro'] !== '') : ?>

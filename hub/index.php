@@ -78,6 +78,11 @@ function is_enabled() {
     $wizards = function_exists('tangible\\onboarding\\registered_wizards')
       ? \tangible\onboarding\registered_wizards() : [];
     foreach ((array) (framework::$state->plugins ?? []) as $plugin) {
+      // A plugin whose wizard is registered with 'remote' => false promised
+      // not to contact tangible.one, so it gives the site no Hub (and no
+      // Connect band) of its own.
+      if (function_exists('tangible\\onboarding\\wizard_is_remote')
+        && !\tangible\onboarding\wizard_is_remote($plugin->name ?? '')) continue;
       if (!empty($plugin->cloud_id) || !empty($wizards[ $plugin->name ?? '' ])) {
         $enabled = true;
         break;
