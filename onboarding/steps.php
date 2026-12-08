@@ -117,7 +117,9 @@ add_filter('tangible_onboarding_facts', function ($facts) {
  * outcome recorded and forgotten.
  */
 function attempt_consent_sync($plugin) {
-  if (!$plugin) return;
+  // A plugin registered with 'remote' => false never delivers, not even the
+  // site-wide answers another plugin collected (wizard_is_remote()).
+  if (!$plugin || !wizard_is_remote($plugin->name ?? '')) return;
   $key = function_exists('tangible\\updater\\get_license_key') && !empty($plugin->activation_url)
     ? \tangible\updater\get_license_key($plugin) : '';
   // Who is delivering, in order of authority: a licence key (paid); else the
@@ -755,7 +757,7 @@ add_filter('tangible_onboarding_steps', function ($steps, $facts, $plugin_name =
   // licensed or connected site's account accepted the Terms, which are the
   // grant — whatever an older server's block says. Its refusal is the
   // per-site setting (site-telemetry.php), not a wizard question.
-  $ask_telemetry = is_anonymous($plugin)
+  $ask_telemetry = wizard_is_remote($plugin_name) && is_anonymous($plugin)
     && ($facts->ask['telemetry_extended'] ?? null) === 'ask';
 
   $steps[] = [
@@ -856,10 +858,14 @@ add_filter('tangible_onboarding_steps', function ($steps, $facts, $plugin_name =
     'summary' => '',
     'notices' => [],
     'links_label' => __('What people usually do next', 'tangible-framework'),
-    'primary' => [ 'label' => __('Go to Tangible Hub', 'tangible-framework'), 'url' => \tangible\hub\url() ],
+    'primary' => [
+      'label' => exits_to_hub($plugin) ? __('Go to Tangible Hub', 'tangible-framework') : __('Finish setup', 'tangible-framework'),
+      'url'   => exit_url($plugin),
+    ],
     'links'   => [],
   ], $plugin);
-  $ask_marketing = is_object($facts) && ($facts->ask['marketing'] ?? null) === 'ask';
+  // A remote=false plugin has nowhere to send the address: never asked.
+  $ask_marketing = wizard_is_remote($plugin_name) && is_object($facts) && ($facts->ask['marketing'] ?? null) === 'ask';
 
   $steps[] = [
     'id'     => 'done',
@@ -874,7 +880,7 @@ add_filter('tangible_onboarding_steps', function ($steps, $facts, $plugin_name =
     'align'  => 'center',
     'submit_in_body' => $ask_marketing,
     'submit_label' => __('Finish setup', 'tangible-framework'),
-    'redirect_to'  => $done['primary']['url'] ?? \tangible\hub\url(),
+    'redirect_to'  => $done['primary']['url'] ?? exit_url($plugin),
     'render' => function ($plugin) use ($done, $ask_marketing) {
       render_done($plugin, $done, $ask_marketing);
     },
