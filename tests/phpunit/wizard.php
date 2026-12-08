@@ -636,6 +636,16 @@ class Shell_Rules_TestCase extends \WP_UnitTestCase {
     delete_option(onboarding\ACTIVATED_OPTION);
   }
 
+  function test_a_rest_activation_is_not_recorded() {
+    // The block editor's installer, the mobile app: nobody is on the Plugins
+    // screen, so the next admin load must not be sent to setup.
+    onboarding\is_rest_request(true);
+    do_action('activated_plugin', 'ruletest/ruletest.php', false);
+    onboarding\is_rest_request('reset');
+    $this->assertFalse(onboarding\consume_activation('ruletest/ruletest.php'));
+    $this->assertSame([], get_option(onboarding\ACTIVATED_OPTION, []));
+  }
+
   function test_a_deactivated_plugin_leaves_the_snapshot() {
     update_option(onboarding\ACTIVE_SNAPSHOT_OPTION, ['a/a.php', 'ruletest/ruletest.php'], false);
     do_action('deactivated_plugin', 'ruletest/ruletest.php', false);

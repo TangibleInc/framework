@@ -122,8 +122,25 @@ function registered_wizards($add = null) {
  */
 const ACTIVATED_OPTION = 'tangible_onboarding_activated';
 
+/**
+ * REST activation has no admin on the other end either: `/wp/v2/plugins` is
+ * what the block editor's plugin installer, the mobile app and remote
+ * management tools use. Nobody is on the Plugins screen, so a flag would send
+ * the next wp-admin load (perhaps someone else's, much later) to setup.
+ */
+function is_rest_request($force = null) {
+  // REST_REQUEST is a constant, so tests answer through $force instead (the
+  // same seam pending_redirect() and registered_wizards() use).
+  static $forced = null;
+  if ($force !== null) $forced = $force === 'reset' ? null : (bool) $force;
+  if ($forced !== null) return $forced;
+  return function_exists('wp_is_serving_rest_request')
+    ? wp_is_serving_rest_request()
+    : (defined('REST_REQUEST') && REST_REQUEST);
+}
+
 add_action('activated_plugin', function ($basename, $network_wide = false) {
-  if ($network_wide || (defined('WP_CLI') && WP_CLI) || is_disabled()) return;
+  if ($network_wide || (defined('WP_CLI') && WP_CLI) || is_rest_request() || is_disabled()) return;
   $pending = get_option(ACTIVATED_OPTION, []);
   if (!is_array($pending)) $pending = [];
   $pending[$basename] = time();
