@@ -1208,7 +1208,7 @@ function render_wizard($plugin) {
     /* A white card that carries a section title and its controls (C-2). */
     .tgbl-card { background: var(--tui-color-bg); border-radius: var(--tgbl-card-radius); padding: 32px;
       box-shadow: var(--tgbl-card-shadow); }
-    .tgbl-card > .lbl:first-child, .tgbl-card > .eyebrow:first-child { margin-top: 0; }
+    .tgbl-card > :first-child { margin-top: 0; }
     .tgbl-card > * + *:not(.step-intro) { margin-top: 16px; }
     /* The core steps' patterns (Welcome, Usage data, Done) live in
        onboarding/patterns.css, linked after this block. */
@@ -1242,6 +1242,16 @@ function render_wizard($plugin) {
       transition: box-shadow var(--tui-motion-duration) var(--tui-motion-timing); }
     .tgbl-toggle-row.has-desc { grid-template-areas: "title meta toggle" "desc meta toggle"; }
     .tgbl-toggle-row:hover { box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 2px 10px rgba(0,0,0,.06); }
+    /* Layout rule 7, "Choose what to include": one card of toggles. In a card the
+       rows drop their own surface and sit on hairlines, as list rows. */
+    .tgbl-card .tgbl-toggle-group:not(.is-cols-2) { gap: 0; }
+    .tgbl-card .tgbl-toggle-group:not(.is-cols-2) .tgbl-toggle-row,
+    .tgbl-card .tgbl-toggle-group:not(.is-cols-2) .tgbl-toggle-row:hover {
+      box-shadow: none; border-radius: 0; padding-inline: 0; }
+    .tgbl-card .tgbl-toggle-group:not(.is-cols-2) .tgbl-toggle-row + .tgbl-toggle-row {
+      border-top: 1px solid var(--tgbl-hairline); }
+    .tgbl-card .tgbl-toggle-group:not(.is-cols-2) .tgbl-toggle-row:first-child { padding-top: 0; }
+    .tgbl-card .tgbl-toggle-group:not(.is-cols-2) .tgbl-toggle-row:last-child { padding-bottom: 0; }
     .tgbl-toggle-row__title { grid-area: title; font-size: var(--tgbl-title);
       font-weight: 600; line-height: 1.35; }
     .tgbl-toggle-row__note { font-style: normal; font-weight: 600;
