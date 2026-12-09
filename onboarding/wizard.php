@@ -1208,7 +1208,7 @@ function render_wizard($plugin) {
     /* A white card that carries a section title and its controls (C-2). */
     .tgbl-card { background: var(--tui-color-bg); border-radius: var(--tgbl-card-radius); padding: 32px;
       box-shadow: var(--tgbl-card-shadow); }
-    .tgbl-card > :first-child { margin-top: 0; }
+    .tgbl-wizard .tgbl-card > :first-child { margin-top: 0; }
     .tgbl-card > * + *:not(.step-intro) { margin-top: 16px; }
     /* The core steps' patterns (Welcome, Usage data, Done) live in
        onboarding/patterns.css, linked after this block. */
