@@ -1223,7 +1223,8 @@ function render_wizard($plugin) {
     .tgbl-wizard .tui-option-card__title { font-size: var(--tgbl-title); font-weight: 500; }
     .tgbl-wizard .tui-option-card__description,
     .tgbl-wizard .tui-option-card__bullet { font-size: var(--tgbl-small); font-weight: 400; }
-    .tgbl-wizard .tui-option-card__badge { font-size: var(--tgbl-micro); font-weight: 700; }
+    /* Badges in sentence case at TUI's xs size and semibold weight (the option-card partial):
+       caps read as shouting, and 11px bold suited only caps. */
     .tgbl-wizard .tui-option-card__meta { font-size: var(--tgbl-meta); font-weight: 600;
       color: var(--tui-theme-primary-base); font-variant-numeric: tabular-nums; }
     .tgbl-wizard .tui-option-card-group { --tui-option-card-group-gap: 24px; }
