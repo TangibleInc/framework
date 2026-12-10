@@ -46,6 +46,14 @@ const PAGE = 'tangible-home';
  * dashboard-side control to flip it). The flag keeps being recorded; only
  * the muting is deferred.
  */
+/**
+ * Whether the Hub shows the steward switch: onboarding's ASK_STEWARD, off
+ * while nothing acts on the answer. False when onboarding isn't loaded.
+ */
+function asks_steward() {
+  return defined('tangible\\onboarding\\ASK_STEWARD') && \tangible\onboarding\ASK_STEWARD;
+}
+
 function is_client_managed_site() {
   // One site answer, shared by every Tangible plugin (onboarding/steps.php).
   if (function_exists('tangible\\onboarding\\get_steward')) {
@@ -180,6 +188,7 @@ add_action('admin_post_tangible_hub_dismiss_all', function () {
 add_action('admin_post_tangible_hub_steward', function () {
   if (!current_user_can('manage_options')) wp_die(esc_html__('Nope', 'tangible-framework'), 403);
   check_admin_referer('tangible_hub_steward');
+  if (!asks_steward()) return;
   $value = sanitize_key(wp_unslash($_POST['steward'] ?? ''));
   if (function_exists('tangible\\onboarding\\set_steward')) \tangible\onboarding\set_steward($value);
   back_to_hub();

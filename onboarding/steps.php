@@ -154,7 +154,7 @@ function attempt_consent_sync($plugin) {
   // tangible-one), and goes alone when it changed since it was last
   // delivered through this key or connection.
   $relationship = site_relationship_to_report(
-    get_steward(), get_consent_answer('telemetry_extended'), $anonymous
+    ASK_STEWARD ? get_steward() : null, get_consent_answer('telemetry_extended'), $anonymous
   );
   $report = $relationship !== null
     ? pending_relationship_report($relationship, $key !== '' ? $key : $site_token) : null;
@@ -313,6 +313,22 @@ function consent_sync_body($plugin, $key, $answers, $ops, $relationship = null) 
  * keeps the site personal, the same rule the hub already applied.
  */
 const STEWARD_OPTION = 'tangible_site_steward';
+
+/**
+ * Whether the steward question is asked at all: Welcome's "I am installing
+ * this for a client" checkbox and the Hub's "Built for a client" switch.
+ *
+ * Off for now (Julia, 2026-12-07). Nothing acts on the answer yet: agency
+ * mode, its reason to exist, is deferred (hub/index.php,
+ * is_client_managed_site). A question that changes nothing for the person
+ * answering doesn't belong in setup, so it goes until it does.
+ *
+ * While off, nothing is asked, recorded or reported to tangible.one, and the
+ * usage-data description drops the clause that disclosed the answer
+ * (site-telemetry.php). An answer a site gave before stays in the option,
+ * untouched. Turning this back on restores all of it.
+ */
+const ASK_STEWARD = false;
 
 function get_steward() {
   $value = get_option(STEWARD_OPTION, null);
@@ -580,9 +596,6 @@ function render_licence_field($plugin) {
     /* translators: 1: product name on the licence, 2: renewal date */
     elseif ($expires !== '' && strtotime($expires)) $line .= ' ' . sprintf(__('%1$s, renews %2$s.', 'tangible-framework'), $item, date_i18n('j F Y', strtotime($expires)));
     echo '<p class="tgbl-status is-ok">' . check_svg() . '<span>' . esc_html($line) . '</span></p>';
-    // A licensed site is never asked about usage data (the Terms are the
-    // grant, ADR-011), so this is where it is told (Figma "[Core] Pro 01").
-    if (!site_telemetry_refused()) echo '<p class="tgbl-status">' . esc_html(terms_usage_disclosure()) . '</p>';
   } elseif ($status === 'pending' && $existing !== '') {
     echo '<p class="tgbl-status">' . esc_html__('Saved. tangible.one could not be reached to confirm it, so it will be checked again shortly.', 'tangible-framework') . '</p>';
   }
@@ -687,19 +700,16 @@ function detect_host() {
 }
 
 /**
- * Told to licensed and connected sites, who are never asked (Cristian's copy,
- * Plugin Wizard Figma). The constants are the English source, kept for code
- * that read them; what is shown comes from the functions, translated.
+ * The consent step's note (Cristian's copy, Plugin Wizard Figma). The constant
+ * is the English source, kept for code that reads it; what is shown comes from
+ * the function, translated.
+ *
+ * Licensed and connected sites are never asked (ADR-011 §4) and are no longer
+ * told during setup either: the Welcome line that did so was removed on
+ * 10 Dec 2026. Their usage-data setting is in the Hub.
  */
-const TERMS_USAGE_DISCLOSURE = 'Usage data from this site is now shared under your tangible.one terms. '
-  . 'You can turn it off in Settings → Tangible Hub.';
-
 const USAGE_NOTE ='Never your content, your users or your visitors. One answer covers every Tangible plugin '
   . 'on this site, and you can change it any time in Settings.';
-
-function terms_usage_disclosure() {
-  return __('Usage data from this site is now shared under your tangible.one terms. You can turn it off in Settings → Tangible Hub.', 'tangible-framework');
-}
 
 function usage_note() {
   return __('Never your content, your users or your visitors. One answer covers every Tangible plugin on this site, and you can change it any time in Settings.', 'tangible-framework');

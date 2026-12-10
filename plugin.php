@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Tangible Framework
  * Description: Framework module shared by Tangible plugins
- * Version: 2026.12.8
+ * Version: 2026.12.10
  * GitHub URI: TangibleInc/framework
  */
 use tangible\framework;
