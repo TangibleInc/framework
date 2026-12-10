@@ -50,7 +50,6 @@ class Welcome_I18n_TestCase extends \WP_UnitTestCase {
       onboarding\telemetry_consent_text($rows)
     );
     $this->assertSame(onboarding\USAGE_NOTE, onboarding\usage_note());
-    $this->assertSame(onboarding\TERMS_USAGE_DISCLOSURE, onboarding\terms_usage_disclosure());
   }
 
   function test_consent_records_the_wording_shown_in_the_sites_language() {

@@ -42,12 +42,7 @@ function render_welcome_section($plugin) {
           /* translators: %s: tangible.one account name */
           echo esc_html(sprintf(__('Connected as %s', 'tangible-framework'),
             $account !== '' ? $account : __('your tangible.one account', 'tangible-framework'))); ?></p>
-        <p><?php esc_html_e('Every free Tangible plugin on this site now uses this connection, and your setup answers follow the account.', 'tangible-framework'); ?><?php
-          // Connected sites are never asked about usage data (the account's Terms
-          // are the grant, ADR-011), so this is where they are told (Figma "Free 01b").
-          if (function_exists('tangible\\onboarding\\terms_usage_disclosure') && !onboarding\site_telemetry_refused()) {
-            echo ' ' . esc_html(onboarding\terms_usage_disclosure());
-          } ?></p>
+        <p><?php esc_html_e('Every free Tangible plugin on this site now uses this connection, and your setup answers follow the account.', 'tangible-framework'); ?></p>
         <?php if ($note !== '') : ?>
           <p><?php echo esc_html($note); ?></p>
         <?php endif; ?>

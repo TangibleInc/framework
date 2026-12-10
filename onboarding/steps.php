@@ -596,9 +596,6 @@ function render_licence_field($plugin) {
     /* translators: 1: product name on the licence, 2: renewal date */
     elseif ($expires !== '' && strtotime($expires)) $line .= ' ' . sprintf(__('%1$s, renews %2$s.', 'tangible-framework'), $item, date_i18n('j F Y', strtotime($expires)));
     echo '<p class="tgbl-status is-ok">' . check_svg() . '<span>' . esc_html($line) . '</span></p>';
-    // A licensed site is never asked about usage data (the Terms are the
-    // grant, ADR-011), so this is where it is told (Figma "[Core] Pro 01").
-    if (!site_telemetry_refused()) echo '<p class="tgbl-status">' . esc_html(terms_usage_disclosure()) . '</p>';
   } elseif ($status === 'pending' && $existing !== '') {
     echo '<p class="tgbl-status">' . esc_html__('Saved. tangible.one could not be reached to confirm it, so it will be checked again shortly.', 'tangible-framework') . '</p>';
   }
@@ -703,19 +700,16 @@ function detect_host() {
 }
 
 /**
- * Told to licensed and connected sites, who are never asked (Cristian's copy,
- * Plugin Wizard Figma). The constants are the English source, kept for code
- * that read them; what is shown comes from the functions, translated.
+ * The consent step's note (Cristian's copy, Plugin Wizard Figma). The constant
+ * is the English source, kept for code that reads it; what is shown comes from
+ * the function, translated.
+ *
+ * Licensed and connected sites are never asked (ADR-011 §4) and are no longer
+ * told during setup either: the Welcome line that did so was removed on
+ * 10 Dec 2026. Their usage-data setting is in the Hub.
  */
-const TERMS_USAGE_DISCLOSURE = 'Usage data from this site is now shared under your tangible.one terms. '
-  . 'You can turn it off in Settings → Tangible Hub.';
-
 const USAGE_NOTE ='Never your content, your users or your visitors. One answer covers every Tangible plugin '
   . 'on this site, and you can change it any time in Settings.';
-
-function terms_usage_disclosure() {
-  return __('Usage data from this site is now shared under your tangible.one terms. You can turn it off in Settings → Tangible Hub.', 'tangible-framework');
-}
 
 function usage_note() {
   return __('Never your content, your users or your visitors. One answer covers every Tangible plugin on this site, and you can change it any time in Settings.', 'tangible-framework');
