@@ -56,11 +56,12 @@ class Onboarding_No_Remote_TestCase extends \WP_UnitTestCase {
     $this->assertTrue(onboarding\wizard_is_remote('onlinetest'));
   }
 
-  function test_welcome_has_no_connect_card_and_keeps_the_steward_answer() {
+  function test_welcome_has_no_connect_card_and_no_steward_question() {
     ob_start(); onboarding\render_welcome($this->plugin); $html = ob_get_clean();
     $this->assertStringNotContainsString('answer:connect', $html);
     $this->assertStringNotContainsString('tangible.one', $html);
-    $this->assertStringContainsString('name="steward_client"', $html);
+    // The steward question is off for every wizard until something acts on it (ASK_STEWARD).
+    $this->assertStringNotContainsString('steward_client', $html);
 
     // A Connect answer posted anyway (a stale form) does nothing.
     wp_set_current_user(self::factory()->user->create([ 'role' => 'administrator' ]));
@@ -135,7 +136,8 @@ class Onboarding_No_Remote_TestCase extends \WP_UnitTestCase {
     }
     $this->assertSame(['welcome', 'done'], $seen);
     $this->assertNull($this->plan()['current']);
-    $this->assertSame('client', onboarding\get_steward());
+    // A posted steward answer is not recorded while the question is off (ASK_STEWARD).
+    $this->assertNull(onboarding\get_steward());
     $this->assertSame([], $this->requests, 'no pre_http_request during the wizard');
   }
 }
