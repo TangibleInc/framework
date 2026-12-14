@@ -401,6 +401,7 @@ function render_site_block($steward) {
     <div class="tui-card__inner">
       <div class="tui-card__head"><h2 id="tgbl-hub-site-title"><?php esc_html_e('This site', 'tangible-framework'); ?></h2></div>
       <div class="tui-card__body">
+        <?php if (asks_steward()) : ?>
         <?php // The steward answer, as a switch: TUI's Switch DOM, its button the
         // form's submit (no JS). It lives on this site only, never on tangible.one. ?>
         <form class="tgbl-hub__toggle" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
@@ -414,6 +415,7 @@ function render_site_block($steward) {
             esc_html_e('Covers every Tangible plugin on this site.', 'tangible-framework'); ?></p>
         </form>
         <hr class="tgbl-hub__divider" />
+        <?php endif; ?>
         <?php render_usage_data(); ?>
       </div>
     </div>

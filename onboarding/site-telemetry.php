@@ -87,9 +87,15 @@ function set_site_telemetry($send) {
  * says so first.
  */
 function usage_data_description($terms) {
+  if (ASK_STEWARD) {
+    return $terms
+      ? __("Shared under your tangible.one terms. Helps us make Tangible plugins work better on sites like yours. Shares the basics about this site: the software versions it runs, its theme and other plugins, its hosting, its page speed, how many users and how much content it has, and whether you built it for a client. Never what's in your content, and never who your users or visitors are.", 'tangible-framework')
+      : __("Helps us make Tangible plugins work better on sites like yours. Shares the basics about this site: the software versions it runs, its theme and other plugins, its hosting, its page speed, how many users and how much content it has, and whether you built it for a client. Never what's in your content, and never who your users or visitors are.", 'tangible-framework');
+  }
+  // Without the steward question nothing about clients is sent (ASK_STEWARD).
   return $terms
-    ? __("Shared under your tangible.one terms. Helps us make Tangible plugins work better on sites like yours. Shares the basics about this site: the software versions it runs, its theme and other plugins, its hosting, its page speed, how many users and how much content it has, and whether you built it for a client. Never what's in your content, and never who your users or visitors are.", 'tangible-framework')
-    : __("Helps us make Tangible plugins work better on sites like yours. Shares the basics about this site: the software versions it runs, its theme and other plugins, its hosting, its page speed, how many users and how much content it has, and whether you built it for a client. Never what's in your content, and never who your users or visitors are.", 'tangible-framework');
+    ? __("Shared under your tangible.one terms. Helps us make Tangible plugins work better on sites like yours. Shares the basics about this site: the software versions it runs, its theme and other plugins, its hosting, its page speed, and how many users and how much content it has. Never what's in your content, and never who your users or visitors are.", 'tangible-framework')
+    : __("Helps us make Tangible plugins work better on sites like yours. Shares the basics about this site: the software versions it runs, its theme and other plugins, its hosting, its page speed, and how many users and how much content it has. Never what's in your content, and never who your users or visitors are.", 'tangible-framework');
 }
 
 /**

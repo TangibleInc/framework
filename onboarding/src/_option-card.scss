@@ -178,8 +178,6 @@
     color: var(--_badge-fg);
     font-size: var(--#{sys.$prefix}typography-size-xs);
     font-weight: var(--#{sys.$prefix}typography-weight-semibold);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
   }
 
   :where(.#{sys.$prefix}interface) .#{sys.$prefix}option-card__description {

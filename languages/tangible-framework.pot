@@ -2,16 +2,16 @@
 # This file is distributed under the same license as the Tangible Framework plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Tangible Framework 2026.11.23\n"
-"Report-Msgid-Bugs-To: https://escapecreative.com/\n"
+"Project-Id-Version: Tangible Framework 2026.12.10\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/fw\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-24T14:19:51+00:00\n"
+"POT-Creation-Date: 2026-12-10T21:55:55+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: tangible-framework\n"
 
 #. Plugin Name of the plugin
@@ -40,6 +40,7 @@ msgstr ""
 
 #. translators: %d: number of seconds
 #: background-queue/class-background-queue.php:622
+#, php-format
 msgid "Every %d Second"
 msgid_plural "Every %d Seconds"
 msgstr[0] ""
@@ -49,14 +50,14 @@ msgstr[1] ""
 #: connect/flow.php:212
 #: connect/flow.php:221
 #: connect/flow.php:233
-#: hub/index.php:166
-#: hub/index.php:173
+#: hub/index.php:174
 #: hub/index.php:181
-#: hub/index.php:190
-#: hub/index.php:198
+#: hub/index.php:189
+#: hub/index.php:199
+#: hub/index.php:207
 #: hub/page.php:24
-#: onboarding/site-telemetry.php:126
-#: onboarding/wizard.php:603
+#: onboarding/site-telemetry.php:132
+#: onboarding/wizard.php:620
 msgid "Nope"
 msgstr ""
 
@@ -98,16 +99,18 @@ msgstr ""
 
 #. translators: %s: this site's host name
 #: connect/hooks.php:231
+#, php-format
 msgid "%s is a local site, which tangible.one cannot reach from the internet, so it skips the online check. Everything the connection does for your free plugins works without it."
 msgstr ""
 
 #. translators: %s: this site's host name
 #: connect/hooks.php:234
+#, php-format
 msgid "tangible.one could not reach %s/wp-json/ to verify that this site is yours. Check that the site is public and its REST API is not blocked (Tangible Site Gate lets the check through automatically). tangible.one keeps trying; you can also check again now."
 msgstr ""
 
 #: connect/step.php:37
-#: connect/step.php:61
+#: connect/step.php:56
 #: hub/page.php:114
 #: hub/page.php:117
 msgid "Connect this site to tangible.one"
@@ -115,7 +118,8 @@ msgstr ""
 
 #. translators: %s: tangible.one account name
 #: connect/step.php:43
-#: hub/page.php:461
+#: hub/page.php:463
+#, php-format
 msgid "Connected as %s"
 msgstr ""
 
@@ -127,16 +131,16 @@ msgstr ""
 msgid "Every free Tangible plugin on this site now uses this connection, and your setup answers follow the account."
 msgstr ""
 
-#: connect/step.php:54
-#: hub/page.php:471
+#: connect/step.php:49
+#: hub/page.php:473
 msgid "Disconnect"
 msgstr ""
 
-#: connect/step.php:62
+#: connect/step.php:57
 msgid "Optional and free. One connection covers every free Tangible plugin on this site, so you answer setup questions once instead of once per plugin."
 msgstr ""
 
-#: connect/step.php:63
+#: connect/step.php:58
 msgid "Connect to tangible.one"
 msgstr ""
 
@@ -182,11 +186,13 @@ msgstr ""
 
 #. translators: %s: plugin name
 #: design-settings/tab.php:86
+#, php-format
 msgid "Export %s"
 msgstr ""
 
 #. translators: %s: number of plugins
 #: design-settings/tab.php:94
+#, php-format
 msgid "Export all Tangible design settings (%s plugin)"
 msgid_plural "Export all Tangible design settings (%s plugins)"
 msgstr[0] ""
@@ -207,6 +213,7 @@ msgstr ""
 
 #. translators: %s: plugin name
 #: design-settings/tab.php:111
+#, php-format
 msgid "Remove every saved design setting for %s. The plugin then renders its built-in default design until new values are saved."
 msgstr ""
 
@@ -220,6 +227,7 @@ msgstr ""
 
 #. translators: %s: number of plugins
 #: design-settings/tab.php:129
+#, php-format
 msgid "Imported design settings for %s plugin."
 msgid_plural "Imported design settings for %s plugins."
 msgstr[0] ""
@@ -231,6 +239,7 @@ msgstr ""
 
 #. translators: %s: the error the other plugin reported, in a code element
 #: design-settings/tab.php:150
+#, php-format
 msgid "Another plugin’s Customizer setup failed while this import was checked, so its values are listed as skipped. The plugin reported: %s"
 msgstr ""
 
@@ -240,6 +249,7 @@ msgstr ""
 
 #. translators: 1: the site the file was exported from, 2: when it was exported
 #: design-settings/tab.php:163
+#, php-format
 msgid "From %1$s, exported %2$s."
 msgstr ""
 
@@ -267,6 +277,7 @@ msgstr ""
 
 #. translators: %s: plugin version number
 #: design-settings/tab.php:191
+#, php-format
 msgid "Exported from version %s"
 msgstr ""
 
@@ -276,6 +287,7 @@ msgstr ""
 
 #. translators: %s: number of settings
 #: design-settings/tab.php:203
+#, php-format
 msgid "%s not available here"
 msgid_plural "%s not available here"
 msgstr[0] ""
@@ -301,6 +313,7 @@ msgstr ""
 
 #. translators: %s: plugin name
 #: design-settings/tab.php:246
+#, php-format
 msgid "Every saved design setting for %s will be removed. This cannot be undone; export first to keep a copy."
 msgstr ""
 
@@ -334,14 +347,15 @@ msgstr ""
 msgid "The import expired. Choose the file again."
 msgstr ""
 
-#: hub/index.php:98
-#: hub/index.php:99
+#: hub/index.php:106
+#: hub/index.php:107
 #: hub/page.php:66
 msgid "Tangible Hub"
 msgstr ""
 
 #. translators: %s: number of unread notifications
-#: hub/index.php:137
+#: hub/index.php:145
+#, php-format
 msgid "Tangible — %s unread"
 msgid_plural "Tangible — %s unread"
 msgstr[0] ""
@@ -369,18 +383,21 @@ msgstr ""
 
 #. translators: 1: current step number, 2: number of steps
 #: hub/page.php:150
+#, php-format
 msgid "Step %1$s of %2$s"
 msgstr ""
 
 #. translators: 1: "Step 2 of 3"; 2: the step's name
 #: hub/page.php:152
+#, php-format
 msgid "%1$s: %2$s"
 msgstr ""
 
 #. translators: %s: plugin name
 #: hub/page.php:154
-#: onboarding/wizard.php:371
-#: onboarding/wizard.php:773
+#: onboarding/wizard.php:388
+#: onboarding/wizard.php:790
+#, php-format
 msgid "%s setup"
 msgstr ""
 
@@ -414,20 +431,21 @@ msgid "No Tangible plugins registered on this site."
 msgstr ""
 
 #: hub/page.php:231
-#: hub/page.php:602
+#: hub/page.php:604
 msgid "Release notes"
 msgstr ""
 
 #: hub/page.php:232
 #: hub/page.php:268
 #: hub/page.php:330
-#: hub/page.php:470
-#: onboarding/welcome.php:313
+#: hub/page.php:472
+#: onboarding/welcome.php:318
 msgid "(opens in a new tab)"
 msgstr ""
 
 #. translators: %s: version number
 #: hub/page.php:243
+#, php-format
 msgid "%s available"
 msgstr ""
 
@@ -454,6 +472,7 @@ msgstr ""
 
 #. translators: %s: product name
 #: hub/page.php:329
+#, php-format
 msgid "See %s"
 msgstr ""
 
@@ -463,6 +482,7 @@ msgstr ""
 
 #. translators: %s: number of unread notifications
 #: hub/page.php:354
+#, php-format
 msgid "%s new"
 msgid_plural "%s new"
 msgstr[0] ""
@@ -484,11 +504,13 @@ msgstr ""
 
 #. translators: 1: notification kind, e.g. "Release notes"; 2: how long ago, e.g. "3 days"
 #: hub/page.php:375
+#, php-format
 msgid "%1$s · %2$s ago"
 msgstr ""
 
 #. translators: %s: notification title
 #: hub/page.php:381
+#, php-format
 msgid "Dismiss %s"
 msgstr ""
 
@@ -500,95 +522,98 @@ msgstr ""
 msgid "This site"
 msgstr ""
 
-#: hub/page.php:411
+#: hub/page.php:412
 msgid "Built for a client"
 msgstr ""
 
-#: hub/page.php:414
+#: hub/page.php:415
 msgid "Covers every Tangible plugin on this site."
 msgstr ""
 
-#: hub/page.php:435
+#: hub/page.php:437
 msgid "Not sent from this site, by any Tangible plugin."
 msgstr ""
 
-#: hub/page.php:436
+#: hub/page.php:438
 msgid "Not sent from this site. Nobody here has been asked, and nothing is sent until someone says yes."
 msgstr ""
 
-#: hub/page.php:440
-#: onboarding/steps.php:763
+#: hub/page.php:442
+#: onboarding/steps.php:773
 msgid "Usage data"
 msgstr ""
 
-#: hub/page.php:445
+#: hub/page.php:447
 msgid "Stop sending usage data"
 msgstr ""
 
-#: hub/page.php:445
+#: hub/page.php:447
 msgid "Send usage data"
 msgstr ""
 
 #. translators: %s: tangible.one account name
-#: hub/page.php:461
+#: hub/page.php:463
 msgid "your account"
 msgstr ""
 
-#: hub/page.php:465
+#: hub/page.php:467
 msgid "Free Tangible plugins on this site take their setup answers from this account."
 msgstr ""
 
-#: hub/page.php:469
+#: hub/page.php:471
 msgid "Manage on tangible.one"
 msgstr ""
 
-#: hub/page.php:474
+#: hub/page.php:476
 #: hub/rows.php:174
 msgid "Not connected"
 msgstr ""
 
-#: hub/page.php:475
+#: hub/page.php:477
 msgid "Licensed plugins work through their keys either way. Connecting keeps your free plugins' setup answers in your account."
 msgstr ""
 
-#: hub/page.php:476
+#: hub/page.php:478
 msgid "Connect this site"
 msgstr ""
 
-#: hub/page.php:494
+#: hub/page.php:496
 msgid "Why?"
 msgstr ""
 
-#: hub/page.php:497
+#: hub/page.php:499
 msgid "Check again"
 msgstr ""
 
 #. translators: %s: number of installed Tangible plugins
-#: hub/page.php:592
+#: hub/page.php:594
+#, php-format
 msgid "%s installed"
 msgid_plural "%s installed"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of plugins whose license needs attention
-#: hub/page.php:594
+#: hub/page.php:596
+#, php-format
 msgid "%s needs attention"
 msgid_plural "%s need attention"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of plugin updates available
-#: hub/page.php:596
+#: hub/page.php:598
+#, php-format
 msgid "%s update"
 msgid_plural "%s updates"
 msgstr[0] ""
 msgstr[1] ""
 
-#: hub/page.php:603
+#: hub/page.php:605
 msgid "Tip"
 msgstr ""
 
-#: hub/page.php:604
+#: hub/page.php:606
 msgid "News"
 msgstr ""
 
@@ -656,11 +681,13 @@ msgstr ""
 
 #. translators: %s: renewal date
 #: hub/rows.php:232
+#, php-format
 msgid "Renews %s"
 msgstr ""
 
 #. translators: %s: expiry date
 #: hub/rows.php:238
+#, php-format
 msgid "Expired %s. Updates are paused, including security fixes"
 msgstr ""
 
@@ -668,223 +695,239 @@ msgstr ""
 msgid "Updates are paused, including security fixes"
 msgstr ""
 
-#: onboarding/site-telemetry.php:91
+#: onboarding/site-telemetry.php:92
 msgid "Shared under your tangible.one terms. Helps us make Tangible plugins work better on sites like yours. Shares the basics about this site: the software versions it runs, its theme and other plugins, its hosting, its page speed, how many users and how much content it has, and whether you built it for a client. Never what's in your content, and never who your users or visitors are."
 msgstr ""
 
-#: onboarding/site-telemetry.php:92
+#: onboarding/site-telemetry.php:93
 msgid "Helps us make Tangible plugins work better on sites like yours. Shares the basics about this site: the software versions it runs, its theme and other plugins, its hosting, its page speed, how many users and how much content it has, and whether you built it for a client. Never what's in your content, and never who your users or visitors are."
 msgstr ""
 
+#: onboarding/site-telemetry.php:97
+msgid "Shared under your tangible.one terms. Helps us make Tangible plugins work better on sites like yours. Shares the basics about this site: the software versions it runs, its theme and other plugins, its hosting, its page speed, and how many users and how much content it has. Never what's in your content, and never who your users or visitors are."
+msgstr ""
+
+#: onboarding/site-telemetry.php:98
+msgid "Helps us make Tangible plugins work better on sites like yours. Shares the basics about this site: the software versions it runs, its theme and other plugins, its hosting, its page speed, and how many users and how much content it has. Never what's in your content, and never who your users or visitors are."
+msgstr ""
+
 #. translators: 1: start of the emphasis, 2: its end
-#: onboarding/site-telemetry.php:105
+#: onboarding/site-telemetry.php:111
+#, php-format
 msgid "Usage data is %1$snot sent%2$s from this site, by any Tangible plugin."
 msgstr ""
 
 #. translators: 1: start of the emphasis, 2: its end
-#: onboarding/site-telemetry.php:107
+#: onboarding/site-telemetry.php:113
+#, php-format
 msgid "Usage data is %1$snot sent%2$s from this site. Nobody has been asked yet."
 msgstr ""
 
-#: onboarding/site-telemetry.php:119
+#: onboarding/site-telemetry.php:125
 msgid "Don't send usage data from this site"
 msgstr ""
 
-#: onboarding/site-telemetry.php:120
+#: onboarding/site-telemetry.php:126
 msgid "Send usage data from this site"
 msgstr ""
 
-#: onboarding/steps.php:484
+#: onboarding/steps.php:500
 msgid "The updater module is not available on this site."
 msgstr ""
 
-#: onboarding/steps.php:512
+#: onboarding/steps.php:528
 msgid "License validation failed."
 msgstr ""
 
-#: onboarding/steps.php:551
+#: onboarding/steps.php:567
 msgid "Enter your license key to continue. You can find it in your tangible.one account."
 msgstr ""
 
-#: onboarding/steps.php:563
+#: onboarding/steps.php:579
 msgid "Your license key"
 msgstr ""
 
 #. translators: %s: link to the customer's tangible.one account, "tangible.one account"
-#: onboarding/steps.php:567
+#: onboarding/steps.php:583
+#, php-format
 msgid "Find it in your %s. It activates this site and unlocks updates."
 msgstr ""
 
-#: onboarding/steps.php:568
+#: onboarding/steps.php:584
 msgid "tangible.one account"
 msgstr ""
 
-#: onboarding/steps.php:570
+#: onboarding/steps.php:586
 msgid "License key"
 msgstr ""
 
-#: onboarding/steps.php:575
+#: onboarding/steps.php:591
 msgid "Your license is valid."
 msgstr ""
 
 #. translators: %s: product name on the licence
-#: onboarding/steps.php:579
+#: onboarding/steps.php:595
+#, php-format
 msgid "%s, lifetime."
 msgstr ""
 
 #. translators: 1: product name on the licence, 2: renewal date
-#: onboarding/steps.php:581
+#: onboarding/steps.php:597
+#, php-format
 msgid "%1$s, renews %2$s."
 msgstr ""
 
-#: onboarding/steps.php:587
+#: onboarding/steps.php:600
 msgid "Saved. tangible.one could not be reached to confirm it, so it will be checked again shortly."
 msgstr ""
 
-#: onboarding/steps.php:622
+#: onboarding/steps.php:635
 msgid "posts and pages"
 msgstr ""
 
 #. translators: 1: number of users, 2: number of roles
-#: onboarding/steps.php:636
+#: onboarding/steps.php:649
+#, php-format
 msgid "%1$s users · %2$s roles"
 msgstr ""
 
-#: onboarding/steps.php:639
+#: onboarding/steps.php:652
 msgid "Not detected"
 msgstr ""
 
-#: onboarding/steps.php:640
+#: onboarding/steps.php:653
 msgid "Weekly averages, measured on this site"
 msgstr ""
 
-#: onboarding/steps.php:649
+#: onboarding/steps.php:662
 msgid "WordPress and PHP versions"
 msgstr ""
 
-#: onboarding/steps.php:650
+#: onboarding/steps.php:663
 msgid "Theme"
 msgstr ""
 
-#: onboarding/steps.php:651
+#: onboarding/steps.php:664
 msgid "Active plugins"
 msgstr ""
 
-#: onboarding/steps.php:652
+#: onboarding/steps.php:665
 msgid "Users and roles"
 msgstr ""
 
-#: onboarding/steps.php:653
+#: onboarding/steps.php:666
 msgid "Published content"
 msgstr ""
 
-#: onboarding/steps.php:654
+#: onboarding/steps.php:667
 msgid "Hosting provider"
 msgstr ""
 
-#: onboarding/steps.php:655
+#: onboarding/steps.php:668
 msgid "Page speed"
 msgstr ""
 
-#: onboarding/steps.php:685
+#: onboarding/steps.php:698
 msgid "Local development"
 msgstr ""
 
-#: onboarding/steps.php:701
-msgid "Usage data from this site is now shared under your tangible.one terms. You can turn it off in Settings → Tangible Hub."
-msgstr ""
-
-#: onboarding/steps.php:705
+#: onboarding/steps.php:715
 msgid "Never your content, your users or your visitors. One answer covers every Tangible plugin on this site, and you can change it any time in Settings."
 msgstr ""
 
 #. translators: %s: comma-separated list of what would be sent
-#: onboarding/steps.php:716
+#: onboarding/steps.php:726
+#, php-format
 msgid "Share usage data from this site? Exactly what would be sent: %s."
 msgstr ""
 
 #. translators: %s: plugin name
-#: onboarding/steps.php:742
+#: onboarding/steps.php:752
+#, php-format
 msgid "Get release notes from the makers of %s"
 msgstr ""
 
-#: onboarding/steps.php:743
+#: onboarding/steps.php:753
 msgid "this plugin"
 msgstr ""
 
-#: onboarding/steps.php:772
+#: onboarding/steps.php:782
 msgctxt "setup step state"
 msgid "on file"
 msgstr ""
 
-#: onboarding/steps.php:774
+#: onboarding/steps.php:784
 msgid "Don't share"
 msgstr ""
 
-#: onboarding/steps.php:775
+#: onboarding/steps.php:785
 msgid "Share usage data"
 msgstr ""
 
-#: onboarding/steps.php:780
+#: onboarding/steps.php:790
 msgid "Share usage data from this site?"
 msgstr ""
 
 #. translators: %s: plugin's short name
-#: onboarding/steps.php:783
+#: onboarding/steps.php:793
+#, php-format
 msgid "Optional. %s works exactly the same either way, so No is a complete answer."
 msgstr ""
 
-#: onboarding/steps.php:785
+#: onboarding/steps.php:795
 msgid "Exactly what would be sent"
 msgstr ""
 
 #. translators: %s: plugin name
-#: onboarding/steps.php:855
+#: onboarding/steps.php:865
+#, php-format
 msgid "%s is ready"
 msgstr ""
 
-#: onboarding/steps.php:858
-#: onboarding/steps.php:912
+#: onboarding/steps.php:868
+#: onboarding/steps.php:922
 msgid "What people usually do next"
 msgstr ""
 
-#: onboarding/steps.php:859
-#: onboarding/wizard.php:1430
+#: onboarding/steps.php:869
+#: onboarding/wizard.php:1458
 msgid "Go to Tangible Hub"
 msgstr ""
 
-#: onboarding/steps.php:866
+#: onboarding/steps.php:876
 msgid "Done"
 msgstr ""
 
-#: onboarding/steps.php:876
+#: onboarding/steps.php:886
 msgid "Finish setup"
 msgstr ""
 
-#: onboarding/steps.php:890
+#: onboarding/steps.php:900
 msgid "Enter an email address for the release notes."
 msgstr ""
 
-#: onboarding/steps.php:935
-#: onboarding/steps.php:939
+#: onboarding/steps.php:945
+#: onboarding/steps.php:949
 msgid "Send to"
 msgstr ""
 
 #. translators: %s: the account's email address, partly masked
-#: onboarding/steps.php:944
+#: onboarding/steps.php:954
+#, php-format
 msgid "%s, your tangible.one account email"
 msgstr ""
 
-#: onboarding/steps.php:945
+#: onboarding/steps.php:955
 msgid "The email on your tangible.one account"
 msgstr ""
 
-#: onboarding/steps.php:947
+#: onboarding/steps.php:957
 msgid "Finish Setup"
 msgstr ""
 
 #. translators: %s: plugin name
 #: onboarding/welcome.php:74
+#, php-format
 msgid "Welcome to %s"
 msgstr ""
 
@@ -901,90 +944,93 @@ msgctxt "setup step state"
 msgid "set up"
 msgstr ""
 
-#: onboarding/welcome.php:179
+#: onboarding/welcome.php:184
 msgid "I am installing this for a client"
 msgstr ""
 
-#: onboarding/welcome.php:181
+#: onboarding/welcome.php:186
 msgid "Covers every Tangible plugin on this site. You can change this later in Settings."
 msgstr ""
 
 #. translators: %s: link text, e.g. "Watch the video"
-#: onboarding/welcome.php:234
-#: onboarding/welcome.php:278
+#: onboarding/welcome.php:239
+#: onboarding/welcome.php:283
+#, php-format
 msgid "%s (opens in a new tab)"
 msgstr ""
 
-#: onboarding/welcome.php:287
+#: onboarding/welcome.php:292
 msgid "Watch the video"
 msgstr ""
 
-#: onboarding/welcome.php:288
+#: onboarding/welcome.php:293
 msgid "Read more"
 msgstr ""
 
 #. translators: %s: number of setup steps left
-#: onboarding/wizard.php:351
+#: onboarding/wizard.php:368
+#, php-format
 msgid "Setup (%s step left)"
 msgid_plural "Setup (%s steps left)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: onboarding/wizard.php:352
+#: onboarding/wizard.php:369
 msgid "Setup"
 msgstr ""
 
-#: onboarding/wizard.php:426
+#: onboarding/wizard.php:443
 msgid "add your license key to finish setup."
 msgstr ""
 
 #. translators: %s: number of setup steps left
-#: onboarding/wizard.php:428
+#: onboarding/wizard.php:445
+#, php-format
 msgid "setup has %s step left."
 msgid_plural "setup has %s steps left."
 msgstr[0] ""
 msgstr[1] ""
 
-#: onboarding/wizard.php:431
+#: onboarding/wizard.php:448
 msgid "Continue setup"
 msgstr ""
 
-#: onboarding/wizard.php:658
+#: onboarding/wizard.php:675
 msgid "Setup progress"
 msgstr ""
 
-#: onboarding/wizard.php:662
+#: onboarding/wizard.php:679
 msgctxt "setup step state"
 msgid "complete"
 msgstr ""
 
-#: onboarding/wizard.php:663
+#: onboarding/wizard.php:680
 msgctxt "setup step state"
 msgid "skipped"
 msgstr ""
 
-#: onboarding/wizard.php:1415
+#: onboarding/wizard.php:1443
 msgid "Exit setup"
 msgstr ""
 
-#: onboarding/wizard.php:1427
+#: onboarding/wizard.php:1455
 msgid "Nothing left to ask."
 msgstr ""
 
-#: onboarding/wizard.php:1428
+#: onboarding/wizard.php:1456
 msgid "Everything is either configured or already on file."
 msgstr ""
 
-#: onboarding/wizard.php:1479
+#: onboarding/wizard.php:1507
 msgctxt "button: previous setup step"
 msgid "Back"
 msgstr ""
 
-#: onboarding/wizard.php:1492
+#: onboarding/wizard.php:1520
 msgid "Skip this step"
 msgstr ""
 
-#: onboarding/wizard.php:1496
+#: onboarding/wizard.php:1524
 msgid "Continue"
 msgstr ""
 
@@ -1002,10 +1048,12 @@ msgstr ""
 
 #. translators: %s: plugin name
 #: plugin/settings/index.php:176
+#, php-format
 msgid "%s Logo"
 msgstr ""
 
 #. translators: %s: "Tangible Plugins", linked to tangibleplugins.com
 #: plugin/settings/index.php:196
+#, php-format
 msgid "By %s"
 msgstr ""
