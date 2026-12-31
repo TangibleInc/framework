@@ -7,17 +7,18 @@ This is here for backward compatibility. The codebase is migrating away from usi
 Old way with dynamic object:
 
 ```php
-$result = tangible_template()->render_template_post( $post_id );
-$state = tangible_template()->state;
+$result = tangible_template()->render( $content );
+$version = tangible_template_system()->version;
 ```
 
 New way with namespace:
 
 ```php
+use tangible\html;
 use tangible\template_system;
 
-$result = template_system\render_template_post( $post_id );
-$state = template_system::$state;
+$result = html\render( $content );
+$version = template_system::$state->version;
 ```
 
 With a small difference in syntax, it removes the need for a function call to access the feature.
