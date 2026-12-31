@@ -24,7 +24,7 @@ export default {
 }
 ```
 
-Run `npm run install` or `npx roll install`.
+Run `npx roll install`.
 
 Alternatively, add in `composer.json` and run `composer update`.
 
@@ -111,13 +111,13 @@ npm install
 Build for development - watch files for changes and rebuild
 
 ```sh
-npm run dev
+npm run dev:libs
 ```
 
 Build for production
 
 ```sh
-npm run build
+npm run build:libs
 ```
 
 Format to code standard
@@ -131,7 +131,7 @@ npm run format
 Watch files for changes and rebuild.
 
 ```sh
-npm run dev [module1 module2..]
+npm run dev:libs [module1 module2..]
 ```
 
 Press CTRL + C to stop.
@@ -141,7 +141,7 @@ Press CTRL + C to stop.
 Builds minified bundles with source maps.
 
 ```sh
-npm run build [module1 module2..]
+npm run build:libs [module1 module2..]
 ```
 
 #### Format code
@@ -161,20 +161,6 @@ npm run now
 ```
 
 Press CTRL + C to stop.
-
-#### Dev dependencies
-
-Optionally, install dev dependencies such as third-party plugins before starting the site.
-
-```sh
-npm run install:dev
-```
-
-To keep them updated, run:
-
-```sh
-npm run update:dev
-```
 
 #### Customize environment
 
@@ -202,7 +188,7 @@ npm run start
 
 This uses [`wp-env`](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-env/) to set up a local dev and test site, optionally switching between multiple PHP versions. It requires **Docker** to be installed. There are instructions available for installing Docker on [Windows](https://docs.docker.com/desktop/install/windows-install/), [macOS](https://docs.docker.com/desktop/install/mac-install/), and [Linux](https://docs.docker.com/desktop/install/linux-install/).
 
-Visit [http://localhost:8888](http://localhost:8888) to see the dev site, and [http://localhost:8889](http://localhost:8880) for the test site, whose database is cleared on every run.
+Visit [http://localhost:8888](http://localhost:8888) to see the dev site, and [http://localhost:8889](http://localhost:8889) for the test site, whose database is cleared on every run.
 
 Before running tests, install PHPUnit as a dev dependency using Composer inside the container.
 
@@ -225,7 +211,7 @@ npm run test:7.4
 npm run test:8.2
 ```
 
-The version-specific commands take a while to start, but afterwards you can run `npm run env:test` to re-run tests in the same environment.
+The version-specific commands take a while to start, but afterwards you can run `npm run test` to re-run tests in the same environment.
 
 To stop the Docker process:
 
@@ -244,7 +230,7 @@ npm run env:destroy
 To run more than one instance of `wp-env`, set different ports for the dev and test sites:
 
 ```sh
-WP_ENV_PORT=3333 WP_ENV_TESTS_PORT=3334 npm run env:start
+WP_ENV_PORT=3333 WP_ENV_TESTS_PORT=3334 npm run start
 ```
 
 ---
@@ -272,26 +258,15 @@ npx playwright install chromium
 Run the tests. This will start the local WordPress environment with `wp-env` as needed. Then Playwright starts a browser engine to interact with the test site.
 
 ```sh
-npm run test:e2e
+npm run e2e
 ```
-
-#### Watch mode
-
-There is a "Watch mode", where it will watch the test files for changes and re-run them. 
-This provides a helpful feedback loop when writing tests, as a kind of test-driven development. Press CTRL + C to stop the process.
-
-```sh
-npm run test:e2e:watch
-```
-
-A common usage is to have terminal sessions open with `npm run dev` (build assets and watch to rebuild) and `npm run tdd` (run tests and watch to re-run).
 
 #### UI mode
 
 There's also "UI mode" that opens a browser interface to see the tests run.
 
 ```sh
-npm run test:e2e:ui
+npm run e2e:ui
 ```
 
 #### Utilities
