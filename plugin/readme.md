@@ -43,7 +43,7 @@ add_action('plugins_loaded', function() {
   }
 
   // ..Load the rest of plugin
-  require_once __DIR__ . './includes/index.php';
+  require_once __DIR__ . '/includes/index.php';
 
 });
 ```
